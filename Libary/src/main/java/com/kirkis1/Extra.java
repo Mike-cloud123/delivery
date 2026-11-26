@@ -16,7 +16,7 @@ public class Extra {
         book.assign(2, "Пётр");
         book.assign(4, "Миша");
 
-        System.out.println(Arrays.toString(book.byCourier("Миша")));
+        System.out.println(book.byCourier("Миша"));
 
         System.out.println(book.busiestCourier());
 
@@ -35,6 +35,12 @@ public class Extra {
         System.out.println(first.getId());
         System.out.println(next.getId());
         System.out.println(second.size());
+
+        OrderBook third = new OrderBook();
+        Order order1 = third.create("Бийск");
+        System.out.println(order1.getId());
+
+
 
     }
 }
