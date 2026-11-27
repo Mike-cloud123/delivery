@@ -3,24 +3,30 @@ package com.kirkis1;
 import com.kirkis1.model.Order;
 import com.kirkis1.model.OrderStatus;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
 
 public class OrderBook {
     private List<Order> orders;
-    private static int nextId = 1;
+    private static long nextId = 1;
+    private Map <Long, Order> byId;
 
     public OrderBook() {
         orders = new ArrayList<>();
+        byId=new HashMap<>();
     }
 
     public boolean add(Order newOrder) {
-        if (find(newOrder.getId()) != null) {
+        if (byId.containsKey(newOrder.getId())){
             return false;
         }
         this.orders.add(newOrder);
+        this.byId.put(newOrder.getId(), newOrder);
         return true;
+        /*if (find(newOrder.getId()) != null) {
+            return false;
+        }
+        this.orders.add(newOrder);
+        return true;*/
     }
 
     public int size() {
@@ -28,12 +34,7 @@ public class OrderBook {
     }
 
     public Order find(long id) {
-        for (int i = 0; i < orders.size(); i++) {
-            if (orders.get(i).getId() == id) {
-                return orders.get(i);
-            }
-        }
-        return null;
+        return this.byId.get(id);
     }
 
     public boolean assign(long id, String courier) {
@@ -103,9 +104,13 @@ public class OrderBook {
     }
 
     public boolean remove(long id) {
+        //this.byId.remove(id);
+
+
         for (int i = 0; i < orders.size(); i++) {
             if (orders.get(i).getId() == id) {
                 orders.remove(i);
+                this.byId.remove(id);
                 return true;
             }
         }
@@ -135,5 +140,10 @@ public class OrderBook {
 
     }
 
-
+    @Override
+    public String toString() {
+        return "OrderBook{" +
+                "orders=" + orders +
+                '}';
+    }
 }

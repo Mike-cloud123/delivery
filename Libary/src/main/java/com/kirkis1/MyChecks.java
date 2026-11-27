@@ -2,6 +2,8 @@ package com.kirkis1;
 
 import com.kirkis1.model.Order;
 
+import static com.kirkis1.model.OrderStatus.DELIVERED;
+
 public class MyChecks {
 
     public static void main(String[] args) {
@@ -71,6 +73,31 @@ public class MyChecks {
         book5.remove(1);
         book5.remove(2);
         System.out.println("Артем".equals(book5.busiestCourier()));
+
+        OrderBook book7 = new OrderBook();
+        Order msk = book7.create("Москва");
+        Order pit = book7.create("Питер");
+        Order kras = book7.create("Краснодар");
+        msk.setStatus(DELIVERED);
+        pit.setStatus(DELIVERED);
+        int count = book7.removeDelivered();
+        System.out.println(count==2 && book7.size()==1);
+
+        OrderBook book8 = new OrderBook();
+        Order m = book8.create("Москва");
+        Order p = book8.create("Питер");
+        Order k = book8.create("Краснодар");
+        book8.removeDelivered();
+        System.out.println(book8.size()==3);
+
+        OrderBook book9 = new OrderBook();
+        Order m1 = book9.create("Москва");
+        Order p1 = book9.create("Питер");
+        Order k1 = book9.create("Краснодар");
+        book9.removeDelivered();
+        System.out.println(book9.size()==3);
+
+
 
     }
 }

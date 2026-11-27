@@ -40,6 +40,19 @@ public class Extra {
         Order order1 = third.create("Бийск");
         System.out.println(order1.getId());
 
+        OrderBook fourth = new OrderBook();
+        Order order11 = fourth.create("Ялта");
+        Order order22 = fourth.create("Бийск");
+        Order order33 = fourth.create("Анапа");
+        fourth.assign(order11.getId(), "Петр");
+        fourth.assign(order22.getId(), "Вася");
+        fourth.deliver(order11.getId());
+        fourth.deliver(order22.getId());
+        fourth.removeDelivered();
+        System.out.println(fourth);
+
+
+
 
 
     }
