@@ -6,12 +6,12 @@ import com.kirkis1.model.OrderStatus;
 import java.util.*;
 
 public class OrderBook {
-    private List<Order> orders;
+    //private List<Order> orders;
     private static long nextId = 1;
     private Map <Long, Order> byId;
 
     public OrderBook() {
-        orders = new ArrayList<>();
+        //orders = new ArrayList<>();
         byId=new HashMap<>();
     }
 
@@ -19,7 +19,7 @@ public class OrderBook {
         if (byId.containsKey(newOrder.getId())){
             return false;
         }
-        this.orders.add(newOrder);
+        //this.orders.add(newOrder);
         this.byId.put(newOrder.getId(), newOrder);
         return true;
         /*if (find(newOrder.getId()) != null) {
@@ -30,7 +30,8 @@ public class OrderBook {
     }
 
     public int size() {
-        return orders.size();
+        //return orders.size();
+        return byId.size();
     }
 
     public Order find(long id) {
@@ -69,9 +70,14 @@ public class OrderBook {
 
     public List<Order> byStatus(OrderStatus status) {
         List<Order> ordersStatus = new ArrayList<>();
-        for (int i = 0; i < orders.size(); i++) {
+        /*for (int i = 0; i < byId.values(); i++) {
             if (orders.get(i).getStatus() == status) {
                 ordersStatus.add(orders.get(i));
+            }
+        }*/
+        for (Order order : byId.values()) {
+            if (order.getStatus()==status){
+                ordersStatus.add(order);
             }
         }
         return ordersStatus;
@@ -83,9 +89,14 @@ public class OrderBook {
 
     public List<Order> byCourier(String courier) {
         List<Order> orderCourier = new ArrayList<>();
-        for (int i = 0; i < orders.size(); i++) {
+        /*for (int i = 0; i < orders.size(); i++) {
             if (courier != null && courier.equals(orders.get(i).getCourier())) {
                 orderCourier.add(orders.get(i));
+            }
+        }*/
+        for (Order order : byId.values()) {
+            if (courier!=null && courier.equals(order.getCourier())){
+                orderCourier.add(order);
             }
         }
         return orderCourier;
@@ -94,27 +105,33 @@ public class OrderBook {
     public String busiestCourier() {
         int max = 0;
         String max1 = null;
-        for (int i = 0; i < orders.size(); i++) {
+        /*for (int i = 0; i < orders.size(); i++) {
             if (countByCourier(orders.get(i).getCourier()) > max) {
                 max = countByCourier(orders.get(i).getCourier());
                 max1 = orders.get(i).getCourier();
             }
+        }*/
+        for (Order order : byId.values()) {
+            if (countByCourier(order.getCourier())>max){
+                max = countByCourier(order.getCourier());
+                max1=order.getCourier();
+            }
         }
+
         return max1;
     }
 
     public boolean remove(long id) {
-        //this.byId.remove(id);
+        return this.byId.remove(id)!=null;
 
-
-        for (int i = 0; i < orders.size(); i++) {
+        /*for (int i = 0; i < orders.size(); i++) {
             if (orders.get(i).getId() == id) {
                 orders.remove(i);
                 this.byId.remove(id);
                 return true;
             }
         }
-        return false;
+        return false;*/
     }
 
 
@@ -128,7 +145,15 @@ public class OrderBook {
     }
 
     public int removeDelivered (){
+        List <Order> list = byStatus(OrderStatus.DELIVERED);
         int count = 0;
+        for (Order li:list){
+            remove(li.getId());
+            count++;
+        }
+        return count;
+
+        /*int count = 0;
         Iterator <Order> it = orders.iterator();
         while (it.hasNext()){
             if (it.next().getStatus()==OrderStatus.DELIVERED){
@@ -136,14 +161,15 @@ public class OrderBook {
                 count++;
             }
         }
-        return count;
+        return count;*/
 
     }
 
     @Override
     public String toString() {
         return "OrderBook{" +
-                "orders=" + orders +
+                "orders=" + byId.values() +
                 '}';
     }
+
 }
