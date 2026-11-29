@@ -100,6 +100,13 @@ public class MyChecks {
         Order k1 = book9.create("Краснодар");
         book9.removeDelivered();
         System.out.println(book9.size()==3);
+        book9.assign(m1.getId(), "Влад");
+        book9.assign(p1.getId(), "Кирилл");
+        book9.assign(k1.getId(), "Артем");
+        book9.deliver(m1.getId());
+        book9.deliver(p1.getId());
+        book9.deliver(k1.getId());
+        System.out.println(book9.removeDelivered()==3);
 
 
 
