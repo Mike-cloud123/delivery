@@ -73,10 +73,10 @@ public class MyChecks {
         book5.assign(1,"Кирилл");
         book5.assign(2,"Кирилл");
         book5.assign(3,"Артем");
-        System.out.println(book5.busiestCourier());
+        System.out.println("Кирилл".equals(book5.busiestCourier()));
         book5.remove(1);
         book5.remove(2);
-        System.out.println("Кирилл".equals(book5.busiestCourier()));
+        System.out.println("Артем".equals(book5.busiestCourier()));
 
         OrderBook book7 = new OrderBook();
         Order msk = book7.create("Москва");
@@ -110,6 +110,12 @@ public class MyChecks {
         System.out.println(book9.removeDelivered()==3);
         System.out.println(book9.size()==0);
 
+        OrderBook book10 = new OrderBook();
+        book10.add(new Order(1001, "Москва"));
+        book10.add(new Order(5, "Питер"));
+        book10.assign(1001, "Петр");
+        book10.assign(5, "Сергей");
+        System.out.println("Петр".equals(book10.busiestCourier()));
 
 
     }

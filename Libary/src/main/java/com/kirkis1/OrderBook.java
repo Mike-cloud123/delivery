@@ -107,14 +107,22 @@ public class OrderBook {
                 max1 = orders.get(i).getCourier();
             }
         }*/
-        for (Order order : orders) {
+        /*for (Order order : orders) {
             if (countByCourier(order.getCourier())>max){
                 max = countByCourier(order.getCourier());
                 max1=order.getCourier();
             }
+        }*/
+        Map <String, Integer> map = ordersPerCourier();
+        for (Order order : orders) {
+            String name = order.getCourier();
+            if (name!=null && map.get(name)>max){
+                max=map.get(name);
+                max1=name;
+            }
         }
-
         return max1;
+
     }
 
     public boolean remove(long id) {
@@ -162,7 +170,30 @@ public class OrderBook {
             }
         }
         return count;*/
+    }
 
+    public Map<String, Integer> ordersPerCourier (){
+        Map<String, Integer> ordersPerCourier = new HashMap<>();
+        for (int i = 0; i < orders.size(); i++) {
+            String courier = orders.get(i).getCourier();
+            if (courier!=null){
+                int count = ordersPerCourier.getOrDefault(courier,0);
+                ordersPerCourier.put(courier, count+1);
+            }
+        }
+        return ordersPerCourier;
+    }
+
+    public Map<OrderStatus, Integer> statusReport(){
+        Map<OrderStatus, Integer> statusReport = new HashMap<>();
+        for (int i = 0; i < orders.size(); i++) {
+            OrderStatus status = orders.get(i).getStatus();
+            if (status!=null){
+                int count = statusReport.getOrDefault(status,0);
+                statusReport.put(status, count+1);
+            }
+        }
+        return  statusReport;
     }
 
     @Override
