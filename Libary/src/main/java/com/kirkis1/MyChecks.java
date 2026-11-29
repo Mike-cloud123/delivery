@@ -76,7 +76,7 @@ public class MyChecks {
         System.out.println(book5.busiestCourier());
         book5.remove(1);
         book5.remove(2);
-        System.out.println("Артем".equals(book5.busiestCourier()));
+        System.out.println("Кирилл".equals(book5.busiestCourier()));
 
         OrderBook book7 = new OrderBook();
         Order msk = book7.create("Москва");
@@ -85,7 +85,8 @@ public class MyChecks {
         msk.setStatus(DELIVERED);
         pit.setStatus(DELIVERED);
         int count = book7.removeDelivered();
-        System.out.println(count==2 && book7.size()==1);
+        System.out.println(count==2 && book7.size()==1 && book7.find(msk.getId())==null &&
+                book7.find(pit.getId())==null);
 
         OrderBook book8 = new OrderBook();
         Order m = book8.create("Москва");
@@ -107,6 +108,7 @@ public class MyChecks {
         book9.deliver(p1.getId());
         book9.deliver(k1.getId());
         System.out.println(book9.removeDelivered()==3);
+        System.out.println(book9.size()==0);
 
 
 
