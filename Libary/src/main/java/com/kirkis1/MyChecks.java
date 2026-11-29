@@ -62,6 +62,10 @@ public class MyChecks {
         System.out.println(isDelete41Order==true);
         System.out.println(isDelete42Order==false);
 
+        boolean isAdd = book4.add(new Order(book41.getId(), "Хабаровск"));
+        Order poiskIsAdd = book4.find(book41.getId());
+        System.out.println(isAdd && poiskIsAdd!=null && "Хабаровск".equals(poiskIsAdd.getAddress()));
+
         OrderBook book5 = new OrderBook();
         book5.add(new Order(1,"Москва"));
         book5.add(new Order(2, "Питер"));

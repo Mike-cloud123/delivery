@@ -6,12 +6,12 @@ import com.kirkis1.model.OrderStatus;
 import java.util.*;
 
 public class OrderBook {
-    //private List<Order> orders;
+    private List<Order> orders;
     private static long nextId = 1;
     private Map <Long, Order> byId;
 
     public OrderBook() {
-        //orders = new ArrayList<>();
+        orders = new ArrayList<>();
         byId=new HashMap<>();
     }
 
@@ -19,14 +19,9 @@ public class OrderBook {
         if (byId.containsKey(newOrder.getId())){
             return false;
         }
-        //this.orders.add(newOrder);
+        this.orders.add(newOrder);
         this.byId.put(newOrder.getId(), newOrder);
         return true;
-        /*if (find(newOrder.getId()) != null) {
-            return false;
-        }
-        this.orders.add(newOrder);
-        return true;*/
     }
 
     public int size() {
@@ -36,6 +31,7 @@ public class OrderBook {
 
     public Order find(long id) {
         return this.byId.get(id);
+
     }
 
     public boolean assign(long id, String courier) {
@@ -75,7 +71,7 @@ public class OrderBook {
                 ordersStatus.add(orders.get(i));
             }
         }*/
-        for (Order order : byId.values()) {
+        for (Order order : orders) {
             if (order.getStatus()==status){
                 ordersStatus.add(order);
             }
@@ -94,7 +90,7 @@ public class OrderBook {
                 orderCourier.add(orders.get(i));
             }
         }*/
-        for (Order order : byId.values()) {
+        for (Order order : orders) {
             if (courier!=null && courier.equals(order.getCourier())){
                 orderCourier.add(order);
             }
@@ -111,7 +107,7 @@ public class OrderBook {
                 max1 = orders.get(i).getCourier();
             }
         }*/
-        for (Order order : byId.values()) {
+        for (Order order : orders) {
             if (countByCourier(order.getCourier())>max){
                 max = countByCourier(order.getCourier());
                 max1=order.getCourier();
@@ -122,8 +118,12 @@ public class OrderBook {
     }
 
     public boolean remove(long id) {
-        return this.byId.remove(id)!=null;
-
+        Order removed = this.byId.remove(id);
+        if (removed==null){
+            return  false;
+        }
+        this.orders.remove(removed);
+        return true;
         /*for (int i = 0; i < orders.size(); i++) {
             if (orders.get(i).getId() == id) {
                 orders.remove(i);
