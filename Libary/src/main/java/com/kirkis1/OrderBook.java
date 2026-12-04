@@ -203,4 +203,32 @@ public class OrderBook {
                 '}';
     }
 
+    public Set<String>couriers (){
+        Set<String>couriers = new HashSet<>();
+        for (Order order : orders) {
+            if (order.getCourier()!=null){
+                couriers.add(order.getCourier());
+            }
+        }
+        return couriers;
+    }
+    public Set<String> couriersWith (OrderStatus status){
+        Set<String>couriersStatus = new HashSet<>();
+        for (Order order : orders) {
+            if (order.getStatus()==status && order.getCourier()!=null){
+                couriersStatus.add(order.getCourier());
+            }
+        }
+        return couriersStatus;
+    }
+    public Set<String> addresses (){
+        Set<String>adress = new HashSet<>();
+        for (Order order : orders){
+            if (order.getAddress()!=null){
+                adress.add(order.getAddress());
+            }
+        }
+        return adress;
+    }
+
 }

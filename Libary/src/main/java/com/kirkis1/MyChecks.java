@@ -134,7 +134,7 @@ public class MyChecks {
         Order o22 = book11.create("Москва");
         book11.assign(o11.getId(), "Кирилл");
         book11.assign(o22.getId(), "Кирилл");
-        //System.out.println(book11.);
+        System.out.println(book11.couriers().size()==1 && book11.addresses().size()==1);
 
 
 
