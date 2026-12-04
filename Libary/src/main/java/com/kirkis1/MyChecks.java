@@ -2,6 +2,8 @@ package com.kirkis1;
 
 import com.kirkis1.model.Order;
 
+import java.util.HashSet;
+
 import static com.kirkis1.model.OrderStatus.DELIVERED;
 
 public class MyChecks {
@@ -116,6 +118,24 @@ public class MyChecks {
         book10.assign(1001, "Петр");
         book10.assign(5, "Сергей");
         System.out.println("Петр".equals(book10.busiestCourier()));
+
+        Order o1 = new Order(2, "Москва");
+        Order o2 = new Order(2,"Казань");
+        System.out.println(o1.equals(o2));
+        System.out.println(o1!=o2);
+
+        HashSet <Order> hashSet = new HashSet<>();
+        hashSet.add(o1);
+        hashSet.add(o2);
+        System.out.println(hashSet.size()==1);
+
+        OrderBook book11 = new OrderBook();
+        Order o11 = book11.create("Москва");
+        Order o22 = book11.create("Москва");
+        book11.assign(o11.getId(), "Кирилл");
+        book11.assign(o22.getId(), "Кирилл");
+        //System.out.println(book11.);
+
 
 
     }
