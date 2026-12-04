@@ -48,6 +48,11 @@ public class Main {
         System.out.println(orders.add(found));
         System.out.println(orders.size());
 
+        Order order1 = new Order(2, "Москва");
+        Order order2 = new Order(2, "Хабаровск");
+        System.out.println(order1.equals(null));
+        System.out.println(order1.equals("2"));
+        System.out.println(order1.hashCode()==order2.hashCode());
 
 
 
