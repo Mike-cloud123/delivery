@@ -3,9 +3,7 @@ package com.kirkis1;
 import com.kirkis1.model.Order;
 import com.kirkis1.model.OrderStatus;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 public class Main {
     public static void main (String[] args){
@@ -44,7 +42,11 @@ public class Main {
         System.out.println(orderBook.countByStatus(OrderStatus.NEW));
         System.out.println(orderBook.byStatus(OrderStatus.DELIVERED));
 
-        List<String> names =  new ArrayList<>();
+        Set<Order> orders = new HashSet<>();
+        orders.add(secondOrder);
+        System.out.println(orders.contains(found));
+        System.out.println(orders.add(found));
+        System.out.println(orders.size());
 
 
 

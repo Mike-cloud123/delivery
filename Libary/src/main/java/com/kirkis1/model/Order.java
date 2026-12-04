@@ -1,5 +1,7 @@
 package com.kirkis1.model;
 
+import java.util.Objects;
+
 public class Order {
     private long id;
     private String address;
@@ -35,6 +37,34 @@ public class Order {
     public String getCourier (){
         return courier;
     }
+
+    /*@Override
+    public boolean equals(Object obj){
+        if(this==obj){
+            return true;
+        }
+        if(obj==null || getClass()!=obj.getClass()){
+            return false;
+        }
+        Order order=(Order) obj;
+        return id == order.getId();
+    }*/
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()){
+            return false;
+        }
+        Order order = (Order) o;
+        return id == order.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
+
+
 
     @Override
     public String toString() {
