@@ -17,14 +17,14 @@ public class MyChecks {
         System.out.println("-----");
 
         OrderBook book2 = new OrderBook();
-        Order moscow =  book2.create("Москва");
+        Order moscow = book2.create("Москва");
         Order piter = book2.create("Питер");
         Order krasnodar = book2.create("Краснодар");
 
-        boolean isDelete1Order= book2.remove(moscow.getId());
+        boolean isDelete1Order = book2.remove(moscow.getId());
         Order moscowM = book2.find(moscow.getId());
         System.out.println(isDelete1Order && book2.size() == 2 && moscowM == null);
-        boolean isDelete3Order=book2.remove(krasnodar.getId());
+        boolean isDelete3Order = book2.remove(krasnodar.getId());
         Order krasnodarM = book2.find(krasnodar.getId());
         System.out.println(isDelete3Order && book2.size() == 1 && krasnodarM == null);
         boolean isDelete2Order = book2.remove(piter.getId());
@@ -37,8 +37,8 @@ public class MyChecks {
         Order kemerovo = book3.create("Кемерово");
         boolean isDelete32Order = book3.remove(kemerovo.getId());
         Order tomsk = book3.create("Томск");
-        Order omskM=book3.find(omsk.getId());
-        Order tomskM=book3.find(tomsk.getId());
+        Order omskM = book3.find(omsk.getId());
+        Order tomskM = book3.find(tomsk.getId());
         System.out.println(book3.size() == 2 && isDelete32Order &&
                 omskM != null && tomskM != null);
         System.out.println("----12-");
@@ -46,36 +46,36 @@ public class MyChecks {
         OrderBook book4 = new OrderBook();
         Order book41 = book4.create("Владивосток");
         book4.create("Барнаул");
-        System.out.println(book4.busiestCourier()==null);
+        System.out.println(book4.busiestCourier() == null);
         System.out.println("----7-");
 
         OrderBook book6 = new OrderBook();
-        book6.add(new Order(1,"Москва"));
+        book6.add(new Order(1, "Москва"));
         book6.add(new Order(2, "Питер"));
-        book6.add(new Order(3,"Краснодар"));
-        book6.add(new Order(4,"Сочи"));
-        book6.assign(1,"Кирилл");
-        book6.assign(2,"Кирилл");
-        book6.assign(3,"Артем");
+        book6.add(new Order(3, "Краснодар"));
+        book6.add(new Order(4, "Сочи"));
+        book6.assign(1, "Кирилл");
+        book6.assign(2, "Кирилл");
+        book6.assign(3, "Артем");
         book6.assign(4, "Артем");
         System.out.println("Кирилл".equals(book6.busiestCourier()));
 
         boolean isDelete41Order = book4.remove(book41.getId());
         boolean isDelete42Order = book4.remove(book41.getId());
-        System.out.println(isDelete41Order==true);
-        System.out.println(isDelete42Order==false);
+        System.out.println(isDelete41Order == true);
+        System.out.println(isDelete42Order == false);
 
         boolean isAdd = book4.add(new Order(book41.getId(), "Хабаровск"));
         Order poiskIsAdd = book4.find(book41.getId());
-        System.out.println(isAdd && poiskIsAdd!=null && "Хабаровск".equals(poiskIsAdd.getAddress()));
+        System.out.println(isAdd && poiskIsAdd != null && "Хабаровск".equals(poiskIsAdd.getAddress()));
 
         OrderBook book5 = new OrderBook();
-        book5.add(new Order(1,"Москва"));
+        book5.add(new Order(1, "Москва"));
         book5.add(new Order(2, "Питер"));
-        book5.add(new Order(3,"Краснодар"));
-        book5.assign(1,"Кирилл");
-        book5.assign(2,"Кирилл");
-        book5.assign(3,"Артем");
+        book5.add(new Order(3, "Краснодар"));
+        book5.assign(1, "Кирилл");
+        book5.assign(2, "Кирилл");
+        book5.assign(3, "Артем");
         System.out.println("Кирилл".equals(book5.busiestCourier()));
         book5.remove(1);
         book5.remove(2);
@@ -88,30 +88,30 @@ public class MyChecks {
         msk.setStatus(DELIVERED);
         pit.setStatus(DELIVERED);
         int count = book7.removeDelivered();
-        System.out.println(count==2 && book7.size()==1 && book7.find(msk.getId())==null &&
-                book7.find(pit.getId())==null);
+        System.out.println(count == 2 && book7.size() == 1 && book7.find(msk.getId()) == null &&
+                book7.find(pit.getId()) == null);
 
         OrderBook book8 = new OrderBook();
         Order m = book8.create("Москва");
         Order p = book8.create("Питер");
         Order k = book8.create("Краснодар");
         book8.removeDelivered();
-        System.out.println(book8.size()==3);
+        System.out.println(book8.size() == 3);
 
         OrderBook book9 = new OrderBook();
         Order m1 = book9.create("Москва");
         Order p1 = book9.create("Питер");
         Order k1 = book9.create("Краснодар");
         book9.removeDelivered();
-        System.out.println(book9.size()==3);
+        System.out.println(book9.size() == 3);
         book9.assign(m1.getId(), "Влад");
         book9.assign(p1.getId(), "Кирилл");
         book9.assign(k1.getId(), "Артем");
         book9.deliver(m1.getId());
         book9.deliver(p1.getId());
         book9.deliver(k1.getId());
-        System.out.println(book9.removeDelivered()==3);
-        System.out.println(book9.size()==0);
+        System.out.println(book9.removeDelivered() == 3);
+        System.out.println(book9.size() == 0);
 
         OrderBook book10 = new OrderBook();
         book10.add(new Order(1001, "Москва"));
@@ -121,28 +121,47 @@ public class MyChecks {
         System.out.println("Петр".equals(book10.busiestCourier()));
 
         Order o1 = new Order(2, "Москва");
-        Order o2 = new Order(2,"Казань");
+        Order o2 = new Order(2, "Казань");
         System.out.println(o1.equals(o2));
-        System.out.println(o1!=o2);
+        System.out.println(o1 != o2);
 
-        HashSet <Order> hashSet = new HashSet<>();
+        HashSet<Order> hashSet = new HashSet<>();
         hashSet.add(o1);
         hashSet.add(o2);
-        System.out.println(hashSet.size()==1);
+        System.out.println(hashSet.size() == 1);
 
         OrderBook book11 = new OrderBook();
         Order o11 = book11.create("Москва");
         Order o22 = book11.create("Москва");
         book11.assign(o11.getId(), "Кирилл");
         book11.assign(o22.getId(), "Кирилл");
-        System.out.println(book11.couriers().size()==1 && book11.addresses().size()==1);
+        System.out.println(book11.couriers().size() == 1 && book11.addresses().size() == 1);
 
         CarOrder o33 = new CarOrder(11, "Питер", 1);
         book11.add(o33);
         System.out.println(book11.totalPrice());
 
 
+        /**
+         * В книге обычный заказ и заказ на машине за 10км
+         */
+        OrderBook book12 = new OrderBook();
+        Order book121 = book12.create("Москва");
+        book12.assign(book121.getId(), "Артем");
+        CarOrder book122= new CarOrder(1,"Питер", 10);
+        book12.add(book122);
+        System.out.println(book12.totalPrice()==750);
 
+        /**
+         * find по номеру заказа на машине отдает тот же объект
+         */
+        System.out.println(book12.find(1)==book122);
 
+        /**
+         * В переменную типа Order положи new CarOrder(...)  на 10 км, price() отвечает 550
+         */
+        OrderBook book13 = new OrderBook();
+        Order book131= new CarOrder(1,"Москва",10);
+        System.out.println(book131.price()==550);
     }
 }
