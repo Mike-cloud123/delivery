@@ -1,6 +1,7 @@
 package com.kirkis1;
 
 import com.kirkis1.model.CarOrder;
+import com.kirkis1.model.ExpressOrder;
 import com.kirkis1.model.Order;
 
 import java.util.HashSet;
@@ -163,5 +164,26 @@ public class MyChecks {
         OrderBook book13 = new OrderBook();
         Order book131= new CarOrder(1,"Москва",10);
         System.out.println(book131.price()==550);
+
+        /**
+         * Положи срочный заказ в книгу и какая цена
+         */
+        Order book132 = new ExpressOrder(2,"Москва");
+        book13.add(book132);
+        System.out.println(book13.totalPrice());
+
+        /**
+         * В MyChecks одна проверка: в книге обычный заказ, заказ на машине за 10 километров и
+         * срочный. totalPrice() отдаёт 1100, mostExpensive() — заказ на машине.
+         */
+        OrderBook book14 = new OrderBook();
+        Order book141 = book14.create("Москва");
+        CarOrder book142 = new CarOrder(7,"Москва", 10);
+        ExpressOrder book143 = new ExpressOrder(8,"Москва");
+        book14.add(book142);
+        book14.add(book143);
+        System.out.println(book14.totalPrice()==1100 && book14.mostExpensive()==book142);
+
+
     }
 }

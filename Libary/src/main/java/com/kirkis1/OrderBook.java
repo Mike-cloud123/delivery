@@ -233,12 +233,33 @@ public class OrderBook {
         return adress;
     }
 
-    public int totalPrice (){
-        int sum=0;
+    public int totalPrice() {
+        int sum = 0;
         for (Order order : orders) {
-           sum += order.price();
+            sum += order.price();
         }
         return sum;
+    }
+
+    public int priceByCourier(String courier) {
+        List<Order> li = byCourier(courier);
+        int sum=0;
+        for (Order order : li) {
+            sum+=order.price();
+        }
+        return sum;
+    }
+
+    public Order mostExpensive(){
+        int max=0;
+        Order max1=null;
+        for (Order value : byId.values()) {
+            if (value.price()>max){
+                max=value.price();
+                max1=value;
+            }
+        }
+        return max1;
     }
 
 }
