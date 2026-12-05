@@ -1,5 +1,6 @@
 package com.kirkis1;
 
+import com.kirkis1.model.CarOrder;
 import com.kirkis1.model.Order;
 import com.kirkis1.model.OrderStatus;
 
@@ -51,8 +52,19 @@ public class Main {
         Order order1 = new Order(2, "Москва");
         Order order2 = new Order(2, "Хабаровск");
         System.out.println(order1.equals(null));
-        System.out.println(order1.equals("2"));
+        System.out.println("2".equals(order1));
         System.out.println(order1.hashCode()==order2.hashCode());
+
+        System.out.println(orderBook.couriers());
+
+        CarOrder car1 = new CarOrder(10, "Новосибирск", 100);
+        System.out.println(car1);
+        System.out.println(orderBook.add(car1));
+        System.out.println(orderBook.find(car1.getId()));
+        System.out.println(orderBook.assign(car1.getId(), "Олег"));
+        System.out.println(orderBook.couriers());
+
+
 
 
 

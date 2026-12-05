@@ -8,15 +8,15 @@ import java.util.*;
 public class OrderBook {
     private List<Order> orders;
     private static long nextId = 1;
-    private Map <Long, Order> byId;
+    private Map<Long, Order> byId;
 
     public OrderBook() {
         orders = new ArrayList<>();
-        byId=new HashMap<>();
+        byId = new HashMap<>();
     }
 
     public boolean add(Order newOrder) {
-        if (byId.containsKey(newOrder.getId())){
+        if (byId.containsKey(newOrder.getId())) {
             return false;
         }
         this.orders.add(newOrder);
@@ -72,7 +72,7 @@ public class OrderBook {
             }
         }*/
         for (Order order : orders) {
-            if (order.getStatus()==status){
+            if (order.getStatus() == status) {
                 ordersStatus.add(order);
             }
         }
@@ -91,7 +91,7 @@ public class OrderBook {
             }
         }*/
         for (Order order : orders) {
-            if (courier!=null && courier.equals(order.getCourier())){
+            if (courier != null && courier.equals(order.getCourier())) {
                 orderCourier.add(order);
             }
         }
@@ -113,12 +113,12 @@ public class OrderBook {
                 max1=order.getCourier();
             }
         }*/
-        Map <String, Integer> map = ordersPerCourier();
+        Map<String, Integer> map = ordersPerCourier();
         for (Order order : orders) {
             String name = order.getCourier();
-            if (name!=null && map.get(name)>max){
-                max=map.get(name);
-                max1=name;
+            if (name != null && map.get(name) > max) {
+                max = map.get(name);
+                max1 = name;
             }
         }
         return max1;
@@ -127,8 +127,8 @@ public class OrderBook {
 
     public boolean remove(long id) {
         Order removed = this.byId.remove(id);
-        if (removed==null){
-            return  false;
+        if (removed == null) {
+            return false;
         }
         this.orders.remove(removed);
         return true;
@@ -152,10 +152,10 @@ public class OrderBook {
         return null;
     }
 
-    public int removeDelivered (){
-        List <Order> list = byStatus(OrderStatus.DELIVERED);
+    public int removeDelivered() {
+        List<Order> list = byStatus(OrderStatus.DELIVERED);
         int count = 0;
-        for (Order li:list){
+        for (Order li : list) {
             remove(li.getId());
             count++;
         }
@@ -172,28 +172,28 @@ public class OrderBook {
         return count;*/
     }
 
-    public Map<String, Integer> ordersPerCourier (){
+    public Map<String, Integer> ordersPerCourier() {
         Map<String, Integer> ordersPerCourier = new HashMap<>();
         for (int i = 0; i < orders.size(); i++) {
             String courier = orders.get(i).getCourier();
-            if (courier!=null){
-                int count = ordersPerCourier.getOrDefault(courier,0);
-                ordersPerCourier.put(courier, count+1);
+            if (courier != null) {
+                int count = ordersPerCourier.getOrDefault(courier, 0);
+                ordersPerCourier.put(courier, count + 1);
             }
         }
         return ordersPerCourier;
     }
 
-    public Map<OrderStatus, Integer> statusReport(){
+    public Map<OrderStatus, Integer> statusReport() {
         Map<OrderStatus, Integer> statusReport = new HashMap<>();
         for (int i = 0; i < orders.size(); i++) {
             OrderStatus status = orders.get(i).getStatus();
-            if (status!=null){
-                int count = statusReport.getOrDefault(status,0);
-                statusReport.put(status, count+1);
+            if (status != null) {
+                int count = statusReport.getOrDefault(status, 0);
+                statusReport.put(status, count + 1);
             }
         }
-        return  statusReport;
+        return statusReport;
     }
 
     @Override
@@ -203,32 +203,42 @@ public class OrderBook {
                 '}';
     }
 
-    public Set<String>couriers (){
-        Set<String>couriers = new HashSet<>();
+    public Set<String> couriers() {
+        Set<String> couriers = new HashSet<>();
         for (Order order : orders) {
-            if (order.getCourier()!=null){
+            if (order.getCourier() != null) {
                 couriers.add(order.getCourier());
             }
         }
         return couriers;
     }
-    public Set<String> couriersWith (OrderStatus status){
-        Set<String>couriersStatus = new HashSet<>();
+
+    public Set<String> couriersWith(OrderStatus status) {
+        Set<String> couriersStatus = new HashSet<>();
         for (Order order : orders) {
-            if (order.getStatus()==status && order.getCourier()!=null){
+            if (order.getStatus() == status && order.getCourier() != null) {
                 couriersStatus.add(order.getCourier());
             }
         }
         return couriersStatus;
     }
-    public Set<String> addresses (){
-        Set<String>adress = new HashSet<>();
-        for (Order order : orders){
-            if (order.getAddress()!=null){
+
+    public Set<String> addresses() {
+        Set<String> adress = new HashSet<>();
+        for (Order order : orders) {
+            if (order.getAddress() != null) {
                 adress.add(order.getAddress());
             }
         }
         return adress;
+    }
+
+    public int totalPrice (){
+        int sum=0;
+        for (Order order : orders) {
+           sum += order.price();
+        }
+        return sum;
     }
 
 }

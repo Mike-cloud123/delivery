@@ -1,5 +1,6 @@
 package com.kirkis1;
 
+import com.kirkis1.model.CarOrder;
 import com.kirkis1.model.Order;
 
 import java.util.HashSet;
@@ -135,6 +136,11 @@ public class MyChecks {
         book11.assign(o11.getId(), "Кирилл");
         book11.assign(o22.getId(), "Кирилл");
         System.out.println(book11.couriers().size()==1 && book11.addresses().size()==1);
+
+        CarOrder o33 = new CarOrder(11, "Питер", 1);
+        book11.add(o33);
+        System.out.println(book11.totalPrice());
+
 
 
 

@@ -3,10 +3,10 @@ package com.kirkis1.model;
 import java.util.Objects;
 
 public class Order {
-    private long id;
-    private String address;
-    private OrderStatus status;
-    private String courier;
+    protected long id;
+    protected String address;
+    protected OrderStatus status;
+    protected String courier;
 
     public Order (long id, String address){
         this.id = id;
@@ -36,6 +36,10 @@ public class Order {
 
     public String getCourier (){
         return courier;
+    }
+
+    public int price (){
+        return 200;
     }
 
     /*@Override
