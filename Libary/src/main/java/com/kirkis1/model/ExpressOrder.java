@@ -8,4 +8,9 @@ public class ExpressOrder extends Order {
     public int price(){
         return super.price()+150;
     }
+
+    @Override
+    public String toString() {
+        return super.toString()+" срочный";
+    }
 }

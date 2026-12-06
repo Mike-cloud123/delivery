@@ -140,7 +140,7 @@ public class MyChecks {
 
         CarOrder o33 = new CarOrder(11, "Питер", 1);
         book11.add(o33);
-        System.out.println(book11.totalPrice());
+        System.out.println(book11.totalPrice()==725);
 
 
         /**
@@ -170,7 +170,7 @@ public class MyChecks {
          */
         Order book132 = new ExpressOrder(2,"Москва");
         book13.add(book132);
-        System.out.println(book13.totalPrice());
+        System.out.println(book13.totalPrice()==350);
 
         /**
          * В MyChecks одна проверка: в книге обычный заказ, заказ на машине за 10 километров и
@@ -183,6 +183,16 @@ public class MyChecks {
         book14.add(book142);
         book14.add(book143);
         System.out.println(book14.totalPrice()==1100 && book14.mostExpensive()==book142);
+
+        /**
+         * Добавь проверку: в книге срочне заказы 20 и 3, mostExpensive() отдает заказ 20
+         */
+        OrderBook book15=new OrderBook();
+        Order book151= new ExpressOrder(20, "Москва");
+        Order book152= new ExpressOrder(3, "Питер");
+        book15.add(book151);
+        book15.add(book152);
+        System.out.println(book15.mostExpensive()==book151);
 
 
     }

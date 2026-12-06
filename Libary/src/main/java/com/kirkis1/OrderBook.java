@@ -66,11 +66,6 @@ public class OrderBook {
 
     public List<Order> byStatus(OrderStatus status) {
         List<Order> ordersStatus = new ArrayList<>();
-        /*for (int i = 0; i < byId.values(); i++) {
-            if (orders.get(i).getStatus() == status) {
-                ordersStatus.add(orders.get(i));
-            }
-        }*/
         for (Order order : orders) {
             if (order.getStatus() == status) {
                 ordersStatus.add(order);
@@ -85,11 +80,6 @@ public class OrderBook {
 
     public List<Order> byCourier(String courier) {
         List<Order> orderCourier = new ArrayList<>();
-        /*for (int i = 0; i < orders.size(); i++) {
-            if (courier != null && courier.equals(orders.get(i).getCourier())) {
-                orderCourier.add(orders.get(i));
-            }
-        }*/
         for (Order order : orders) {
             if (courier != null && courier.equals(order.getCourier())) {
                 orderCourier.add(order);
@@ -101,18 +91,6 @@ public class OrderBook {
     public String busiestCourier() {
         int max = 0;
         String max1 = null;
-        /*for (int i = 0; i < orders.size(); i++) {
-            if (countByCourier(orders.get(i).getCourier()) > max) {
-                max = countByCourier(orders.get(i).getCourier());
-                max1 = orders.get(i).getCourier();
-            }
-        }*/
-        /*for (Order order : orders) {
-            if (countByCourier(order.getCourier())>max){
-                max = countByCourier(order.getCourier());
-                max1=order.getCourier();
-            }
-        }*/
         Map<String, Integer> map = ordersPerCourier();
         for (Order order : orders) {
             String name = order.getCourier();
@@ -132,14 +110,6 @@ public class OrderBook {
         }
         this.orders.remove(removed);
         return true;
-        /*for (int i = 0; i < orders.size(); i++) {
-            if (orders.get(i).getId() == id) {
-                orders.remove(i);
-                this.byId.remove(id);
-                return true;
-            }
-        }
-        return false;*/
     }
 
 
@@ -160,16 +130,6 @@ public class OrderBook {
             count++;
         }
         return count;
-
-        /*int count = 0;
-        Iterator <Order> it = orders.iterator();
-        while (it.hasNext()){
-            if (it.next().getStatus()==OrderStatus.DELIVERED){
-                it.remove();
-                count++;
-            }
-        }
-        return count;*/
     }
 
     public Map<String, Integer> ordersPerCourier() {
@@ -253,10 +213,10 @@ public class OrderBook {
     public Order mostExpensive(){
         int max=0;
         Order max1=null;
-        for (Order value : byId.values()) {
-            if (value.price()>max){
-                max=value.price();
-                max1=value;
+        for (int i = 0; i <orders.size() ; i++) {
+            if (orders.get(i).price()>max){
+                max=orders.get(i).price();
+                max1=orders.get(i);
             }
         }
         return max1;
