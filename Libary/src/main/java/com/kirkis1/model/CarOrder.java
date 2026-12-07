@@ -14,8 +14,9 @@ public class CarOrder extends Order {
 
     @Override
     public int price (){
-        return 300+25*km;
+        return Tariff.CAR.price(km);
     }
+
 
     @Override
     public String toString() {

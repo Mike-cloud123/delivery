@@ -6,7 +6,7 @@ public class ExpressOrder extends Order {
     }
     @Override
     public int price(){
-        return super.price()+150;
+        return super.price()+Tariff.EXPRESS_EXTRA;
     }
 
     @Override

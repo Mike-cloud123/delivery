@@ -39,7 +39,7 @@ public class Order {
     }
 
     public int price (){
-        return 200;
+        return Tariff.FOOT.price(0);
     }
 
     @Override

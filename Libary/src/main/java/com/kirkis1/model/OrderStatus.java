@@ -1,7 +1,18 @@
 package com.kirkis1.model;
 
 public enum OrderStatus {
-    NEW,
-    ASSIGNED,
-    DELIVERED
+    NEW("новый"),
+    ASSIGNED("назначен"),
+    DELIVERED("доставлен");
+
+    private String label;
+
+    OrderStatus(String label) {
+        this.label = label;
+    }
+
+    public String getLabel() {
+        return label;
+    }
+
 }

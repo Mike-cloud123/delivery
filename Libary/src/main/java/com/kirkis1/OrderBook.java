@@ -1,7 +1,9 @@
 package com.kirkis1;
 
+import com.kirkis1.model.CourierPay;
 import com.kirkis1.model.Order;
 import com.kirkis1.model.OrderStatus;
+import com.kirkis1.model.Receipt;
 
 import java.util.*;
 
@@ -222,4 +224,23 @@ public class OrderBook {
         return max1;
     }
 
+    public Receipt receipt (long id){
+        Order order = find(id);
+        if (order==null){
+            return null;
+        }
+        return new Receipt(order.getId(), order.getAddress(), order.price());
+    }
+
+    public List<Receipt> receipts(){
+        List<Receipt> lr = new ArrayList<>();
+        for (int i = 0; i < orders.size(); i++) {
+            lr.add(receipt(orders.get(i).getId()));
+        }
+        return lr;
+    }
+
+    public CourierPay payOf (String courier){
+        return new CourierPay(courier, countByCourier(courier), priceByCourier(courier));
+    }
 }

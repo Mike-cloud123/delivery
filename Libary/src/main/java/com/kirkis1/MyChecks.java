@@ -1,8 +1,6 @@
 package com.kirkis1;
 
-import com.kirkis1.model.CarOrder;
-import com.kirkis1.model.ExpressOrder;
-import com.kirkis1.model.Order;
+import com.kirkis1.model.*;
 
 import java.util.HashSet;
 
@@ -140,7 +138,7 @@ public class MyChecks {
 
         CarOrder o33 = new CarOrder(11, "Питер", 1);
         book11.add(o33);
-        System.out.println(book11.totalPrice()==725);
+        System.out.println(book11.totalPrice() == 725);
 
 
         /**
@@ -149,28 +147,28 @@ public class MyChecks {
         OrderBook book12 = new OrderBook();
         Order book121 = book12.create("Москва");
         book12.assign(book121.getId(), "Артем");
-        CarOrder book122= new CarOrder(1,"Питер", 10);
+        CarOrder book122 = new CarOrder(1, "Питер", 10);
         book12.add(book122);
-        System.out.println(book12.totalPrice()==750);
+        System.out.println(book12.totalPrice() == 750);
 
         /**
          * find по номеру заказа на машине отдает тот же объект
          */
-        System.out.println(book12.find(1)==book122);
+        System.out.println(book12.find(1) == book122);
 
         /**
          * В переменную типа Order положи new CarOrder(...)  на 10 км, price() отвечает 550
          */
         OrderBook book13 = new OrderBook();
-        Order book131= new CarOrder(1,"Москва",10);
-        System.out.println(book131.price()==550);
+        Order book131 = new CarOrder(1, "Москва", 10);
+        System.out.println(book131.price() == 550);
 
         /**
          * Положи срочный заказ в книгу и какая цена
          */
-        Order book132 = new ExpressOrder(2,"Москва");
+        Order book132 = new ExpressOrder(2, "Москва");
         book13.add(book132);
-        System.out.println(book13.totalPrice()==350);
+        System.out.println(book13.totalPrice() == 350);
 
         /**
          * В MyChecks одна проверка: в книге обычный заказ, заказ на машине за 10 километров и
@@ -178,22 +176,43 @@ public class MyChecks {
          */
         OrderBook book14 = new OrderBook();
         Order book141 = book14.create("Москва");
-        CarOrder book142 = new CarOrder(7,"Москва", 10);
-        ExpressOrder book143 = new ExpressOrder(8,"Москва");
+        CarOrder book142 = new CarOrder(7, "Москва", 10);
+        ExpressOrder book143 = new ExpressOrder(8, "Москва");
         book14.add(book142);
         book14.add(book143);
-        System.out.println(book14.totalPrice()==1100 && book14.mostExpensive()==book142);
+        System.out.println(book14.totalPrice() == 1100 && book14.mostExpensive() == book142);
 
         /**
          * Добавь проверку: в книге срочне заказы 20 и 3, mostExpensive() отдает заказ 20
          */
-        OrderBook book15=new OrderBook();
-        Order book151= new ExpressOrder(20, "Москва");
-        Order book152= new ExpressOrder(3, "Питер");
+        OrderBook book15 = new OrderBook();
+        Order book151 = new ExpressOrder(20, "Москва");
+        Order book152 = new ExpressOrder(3, "Питер");
         book15.add(book151);
         book15.add(book152);
-        System.out.println(book15.mostExpensive()==book151);
+        System.out.println(book15.mostExpensive() == book151);
 
+        /**
+         * Первая: Tariff.CAR.price(10) отвечает 550.
+         * Вторая: название статуса ASSIGNED — «назначен». Строки сравнивай через equals.
+         */
+        System.out.println(Tariff.CAR.price(10) == 550);
+        String name = OrderStatus.ASSIGNED.getLabel();
+        System.out.println(name.equals("назначен"));
+
+        /**
+         *Первая: попроси у книги чек одного заказа два раза. Чеки равны через equals, но это разные объекты (!=).
+         *Вторая: в книге срочные заказы 20 и 3, оба у Кирилла. payOf("Кирилл") равна new CourierPay("Кирилл", 2, 700).
+         */
+        OrderBook book16 = new OrderBook();
+        Order book161 = new ExpressOrder(1, "Москва");
+        Order book162 = new ExpressOrder(2, "Питер");
+        book16.add(book161);
+        book16.add(book162);
+        book16.assign(1, "Кирилл");
+        book16.assign(2, "Кирилл");
+        System.out.println(book16.receipt(book161.getId()).equals(book16.receipt(1)));
+        System.out.println(book16.payOf("Кирилл").equals(new CourierPay("Кирилл", 2, 700)));
 
     }
 }
