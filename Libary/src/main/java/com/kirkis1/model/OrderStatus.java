@@ -5,7 +5,7 @@ public enum OrderStatus {
     ASSIGNED("назначен"),
     DELIVERED("доставлен");
 
-    private String label;
+    private final String label;
 
     OrderStatus(String label) {
         this.label = label;

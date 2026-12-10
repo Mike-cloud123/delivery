@@ -27,7 +27,6 @@ public class OrderBook {
     }
 
     public int size() {
-        //return orders.size();
         return byId.size();
     }
 
@@ -39,15 +38,14 @@ public class OrderBook {
     public boolean assign(long id, String courier) {
         Order order = find(id);
         if (order == null) {
-            return false;
+            throw new IllegalArgumentException("Заказа с " + id + " нет");
         }
         if (order.getStatus() != OrderStatus.NEW) {
-            return false;
+            throw new IllegalStateException("Заказа с " + id + " уже назначен");
         }
         order.setCourier(courier);
         order.setStatus(OrderStatus.ASSIGNED);
         return true;
-
     }
 
     public boolean deliver(long id) {
@@ -205,34 +203,34 @@ public class OrderBook {
 
     public int priceByCourier(String courier) {
         List<Order> li = byCourier(courier);
-        int sum=0;
+        int sum = 0;
         for (Order order : li) {
-            sum+=order.price();
+            sum += order.price();
         }
         return sum;
     }
 
-    public Order mostExpensive(){
-        int max=0;
-        Order max1=null;
-        for (int i = 0; i <orders.size() ; i++) {
-            if (orders.get(i).price()>max){
-                max=orders.get(i).price();
-                max1=orders.get(i);
+    public Order mostExpensive() {
+        int max = 0;
+        Order max1 = null;
+        for (int i = 0; i < orders.size(); i++) {
+            if (orders.get(i).price() > max) {
+                max = orders.get(i).price();
+                max1 = orders.get(i);
             }
         }
         return max1;
     }
 
-    public Receipt receipt (long id){
+    public Receipt receipt(long id) {
         Order order = find(id);
-        if (order==null){
+        if (order == null) {
             return null;
         }
         return new Receipt(order.getId(), order.getAddress(), order.price());
     }
 
-    public List<Receipt> receipts(){
+    public List<Receipt> receipts() {
         List<Receipt> lr = new ArrayList<>();
         for (int i = 0; i < orders.size(); i++) {
             lr.add(receipt(orders.get(i).getId()));
@@ -240,7 +238,7 @@ public class OrderBook {
         return lr;
     }
 
-    public CourierPay payOf (String courier){
+    public CourierPay payOf(String courier) {
         return new CourierPay(courier, countByCourier(courier), priceByCourier(courier));
     }
 }

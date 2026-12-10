@@ -205,13 +205,13 @@ public class MyChecks {
          *Вторая: в книге срочные заказы 20 и 3, оба у Кирилла. payOf("Кирилл") равна new CourierPay("Кирилл", 2, 700).
          */
         OrderBook book16 = new OrderBook();
-        Order book161 = new ExpressOrder(1, "Москва");
-        Order book162 = new ExpressOrder(2, "Питер");
+        Order book161 = new ExpressOrder(20, "Москва");
+        Order book162 = new ExpressOrder(3, "Питер");
         book16.add(book161);
         book16.add(book162);
-        book16.assign(1, "Кирилл");
-        book16.assign(2, "Кирилл");
-        System.out.println(book16.receipt(book161.getId()).equals(book16.receipt(1)));
+        book16.assign(20, "Кирилл");
+        book16.assign(3, "Кирилл");
+        System.out.println(book16.receipt(book161.getId()).equals(book16.receipt(20)) && book16.receipt(book161.getId())!=(book16.receipt(20)));
         System.out.println(book16.payOf("Кирилл").equals(new CourierPay("Кирилл", 2, 700)));
 
     }
