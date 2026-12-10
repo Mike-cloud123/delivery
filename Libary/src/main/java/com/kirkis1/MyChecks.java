@@ -214,5 +214,25 @@ public class MyChecks {
         System.out.println(book16.receipt(book161.getId()).equals(book16.receipt(20)) && book16.receipt(book161.getId())!=(book16.receipt(20)));
         System.out.println(book16.payOf("Кирилл").equals(new CourierPay("Кирилл", 2, 700)));
 
+        /**
+         * Первая: диспетчер назначает заказ 999, и в журнале первым лежит «Отказ: Заказа 999 нет».
+         * Вторую придумай сам: любой вызов, после которого ты знаешь последнее сообщение.
+         */
+        JournalNotifier j1 = new JournalNotifier();
+        OrderBook book17 = new OrderBook();
+        Dispatcher dis1 = new Dispatcher(book17,j1);
+        dis1.assign(999, "Кирилл");
+        //System.out.println(j1.getMessages().get(0));
+        System.out.println(j1.getMessages().get(0).equals("Отказ: Заказа с 999 нет"));
+
+        Order or1 = new Order(1, "Москва");
+        book17.add(or1);
+        //book17.assign(1, "Петр");
+        dis1.assign(1, "Петр");
+        //System.out.println(j1.getMessages().get(1));
+        System.out.println(j1.getMessages().get(1).equals("Заказ 1 везет Петр"));
+
+
+
     }
 }

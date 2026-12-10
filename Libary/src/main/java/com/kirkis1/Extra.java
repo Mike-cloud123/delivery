@@ -2,8 +2,6 @@ package com.kirkis1;
 
 import com.kirkis1.model.Order;
 
-import java.util.Arrays;
-
 
 public class Extra {
     public static void main (String[] args){

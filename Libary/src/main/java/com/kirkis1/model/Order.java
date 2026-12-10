@@ -10,6 +10,9 @@ public class Order {
 
     public Order (long id, String address){
         this.id = id;
+        if (address==null || address.isBlank()){
+            throw new  IllegalArgumentException("Адрес пустой");
+        }
         this.address = address;
         this.status = OrderStatus.NEW;
     }

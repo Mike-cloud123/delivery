@@ -32,7 +32,14 @@ public class OrderBook {
 
     public Order find(long id) {
         return this.byId.get(id);
+    }
 
+    public Order get(long id){
+        Order order =this.byId.get(id);
+        if (order==null){
+            throw new IllegalArgumentException ("Заказа " + id + " нет");
+        }
+        return this.byId.get(id);
     }
 
     public boolean assign(long id, String courier) {
@@ -51,10 +58,12 @@ public class OrderBook {
     public boolean deliver(long id) {
         Order order = find(id);
         if (order == null) {
-            return false;
+            /*return false;*/
+            throw new IllegalArgumentException("Заказа с " + id + " нет");
         }
         if (order.getStatus() != OrderStatus.ASSIGNED) {
-            return false;
+            /*return false;*/
+            throw new IllegalStateException("Заказ " + id + " сейчас " + order.getStatus().getLabel());
         }
         order.setStatus(OrderStatus.DELIVERED);
         return true;
