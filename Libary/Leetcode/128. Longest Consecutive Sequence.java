@@ -12,8 +12,9 @@ class Solution {
                 while (set.contains(s2+1)){
                     count++;
                     s2++;
-                    dl=count;
+
                 }
+                dl = Math.max(dl,count);
             }
         }
         return dl;
